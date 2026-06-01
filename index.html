@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mister Burguer - Interface com Bootstrap</title>
+
+    <!-- 1. IMPORTANDO O BOOTSTRAP CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- 2. IMPORTANDO ÍCONES E FONTES -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- 3. NOSSO CSS CUSTOMIZADO -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ==============================================
+         1. CABEÇALHO / NAVBAR (Barra no topo)
+         ============================================== -->
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container">
+            <!-- Ícone "hambúrguer" para abrir o menu no celular -->
+            <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#navbarBasicExample" aria-controls="navbarBasicExample" aria-expanded="false" aria-label="Toggle navigation">
+                <i class="fas fa-bars text-white"></i>
+            </button>
+
+            <!-- navbar-menu: Itens que ficam escondidos no celular e visíveis no PC -->
+            <div class="collapse navbar-collapse" id="navbarBasicExample">
+                <div class="navbar-nav mx-auto d-flex flex-lg-row flex-column justify-content-center text-center">
+                    <a class="nav-link nav-item-active mx-2 d-flex align-items-center justify-content-center" href="#">
+                        <i class="fas fa-home me-2"></i> Início
+                    </a>
+                    <a class="nav-link text-white mx-2 d-flex align-items-center justify-content-center" href="#">
+                        <i class="fas fa-tags me-2"></i> Promoções
+                    </a>
+                    <a class="nav-link text-white mx-2 d-flex align-items-center justify-content-center" href="#">
+                        <i class="fas fa-shopping-bag me-2"></i> Pedidos
+                    </a>
+                    <a class="nav-link text-white mx-2 d-flex align-items-center justify-content-center" href="#">
+                        <i class="fas fa-user me-2"></i> Entrar/Cadastrar
+                    </a>
+                </div>
+                
+                <div class="d-flex justify-content-center mt-3 mt-lg-0">
+                    <a class="nav-link text-white" id="theme-toggle" title="Alternar Modo Escuro" style="cursor: pointer;">
+                        <i class="fas fa-moon" id="theme-icon"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==============================================
+         2. CORPO DA PÁGINA (Sessão principal)
+         ============================================== -->
+    <section class="py-0 mt-2">
+        <div class="container">
+
+            <!-- BANNER E INFORMAÇÕES DA LOJA -->
+            <div class="hero-banner"></div>
+
+            <div class="d-flex align-items-end flex-wrap mb-4">
+                <!-- Imagem do Perfil (Logo Costela's) -->
+                <img src="imgs/logo.png" alt="Logo Costela's Burguer" class="profile-pic ms-4">
+                <div class="ms-3 mb-1">
+                    <h1 class="h3 fw-bold mb-0 text-main">Mister Burguer</h1>
+                </div>
+            </div>
+
+            <!-- Cartão de Informações da Loja -->
+            <div class="card shadow-sm mb-5 border-0 bg-box" style="border-radius: 12px;">
+                <div class="card-body d-flex align-items-center flex-wrap" style="gap: 15px;">
+                    <span style="color: #d97706; font-weight: 500;">
+                        <i class="far fa-clock me-2"></i>Apenas agendamento • Abrimos às 17h00
+                    </span>
+                    <span class="text-muted">
+                        <i class="fas fa-map-marker-alt me-2"></i>Palmas - TO
+                    </span>
+                    <a href="#" class="text-secondary fw-bold text-decoration-none">
+                        <i class="fas fa-info-circle me-2"></i>Mais informações
+                    </a>
+                </div>
+            </div>
+
+            <!-- SISTEMA DE COLUNAS -->
+            <div class="row">
+
+                <!-- ==============================================
+                     COLUNA ESQUERDA (Ocupa 8 de 12 pedaços no PC)
+                     ============================================== -->
+                <div class="col-lg-8">
+
+                    <!-- Filtro de Categorias e Barra de Busca -->
+                    <div class="mb-4">
+                        <div class="input-group mb-3 search-bar-container shadow-sm rounded-pill overflow-hidden bg-box-input" style="border: 1px solid var(--border-color);">
+                            <span class="input-group-text bg-transparent border-0 text-muted ms-2">
+                                <i class="fas fa-search"></i>
+                            </span>
+                            <input class="form-control border-0 shadow-none bg-transparent text-main" type="text"
+                                placeholder="Busque por um lanche, pastel...">
+                        </div>
+
+                        <!-- Categorias em Chips -->
+                        <div class="categories-scroll mt-3">
+                            <button class="btn rounded-pill category-chip chip-active">Destaques</button>
+                            <button class="btn rounded-pill category-chip">Pastéis</button>
+                            <button class="btn rounded-pill category-chip">Frango</button>
+                            <button class="btn rounded-pill category-chip">Bebidas</button>
+                            <button class="btn rounded-pill category-chip">Porções</button>
+                        </div>
+                    </div>
+
+                    <!-- SEÇÃO: DESTAQUES -->
+                    <h2 class="h5 fw-bold mt-5 mb-3 text-main">Destaques</h2>
+
+                    <div class="row g-3">
+                        <!-- Item Destaque 1 -->
+                        <div class="col-6 col-md-4">
+                            <div class="destaque-card d-flex flex-column bg-box">
+                                <img src="imgs/x_salada.jpg" alt="X-Salada Destaque">
+                                <div class="p-3 mt-auto">
+                                    <span class="badge mb-2 d-inline-block px-2 py-1 bg-warning text-dark border-0 rounded shadow-sm"
+                                        style="font-size: 0.65rem;">MAIS PEDIDO</span>
+                                    <h3 class="fw-bold fs-6 mb-1 text-main">X-Salada</h3>
+                                    <p class="fw-bold mt-1 mb-0 text-main">R$ 25,90</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Item Destaque 2 -->
+                        <div class="col-6 col-md-4">
+                            <div class="destaque-card d-flex flex-column bg-box">
+                                <img src="imgs/x_bacon.jpg" alt="Lanche Destaque">
+                                <div class="p-3 mt-auto">
+                                    <span class="badge mb-2 d-inline-block px-2 py-1 bg-warning text-dark border-0 rounded shadow-sm"
+                                        style="font-size: 0.65rem;">MAIS PEDIDO</span>
+                                    <h3 class="fw-bold fs-6 mb-1 text-main">X-Bacon</h3>
+                                    <p class="fw-bold mt-1 mb-0 text-main">R$ 28,90</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Item Destaque 3 (Caixa Surpresa) -->
+                        <div class="col-6 col-md-4">
+                            <div class="destaque-card text-center d-flex flex-column justify-content-center bg-box">
+                                <div class="my-4">
+                                    <span class="text-muted">
+                                        <i class="fas fa-box-open fa-3x"></i>
+                                    </span>
+                                </div>
+                                <div class="p-3 mt-auto text-start">
+                                    <span class="badge mb-2 d-inline-block px-2 py-1 bg-info text-white border-0 rounded shadow-sm"
+                                        style="font-size: 0.65rem;">RECOMENDADO</span>
+                                    <h3 class="fw-bold fs-6 mb-1 text-main">Caixa Surpresa</h3>
+                                    <p class="fw-bold mt-1 mb-0 text-main">R$ ? </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SEÇÃO: PASTÉIS -->
+                    <h2 class="h5 fw-bold mt-5 mb-3 text-main">Pastéis</h2>
+
+                    <!-- Lista de Produtos: Pastel 1 -->
+                    <div class="product-card bg-box border-0">
+                        <div class="product-info">
+                            <div>
+                                <h3 class="fw-bold fs-6 mb-1 text-main">Pastel de Carne</h3>
+                                <p class="text-muted small mb-0">Delicioso pastel frito na hora, recheado com carne
+                                    bovina moída e temperada.</p>
+                            </div>
+                            <p class="fw-bold mt-3 mb-0 text-main">R$ 15,90</p>
+                        </div>
+                        <img src="imgs/pastel.jpg" alt="Pastel de Carne" class="product-image">
+                    </div>
+
+                    <!-- Lista de Produtos: Pastel 2 -->
+                    <div class="product-card bg-box border-0">
+                        <div class="product-info">
+                            <div>
+                                <h3 class="fw-bold fs-6 mb-1 text-main">Pastel de Carne com Catupiry</h3>
+                            </div>
+                            <p class="fw-bold mt-3 mb-0 text-main">R$ 19,90</p>
+                        </div>
+                        <img src="imgs/pastel.jpg" alt="Pastel de Carne com Catupiry" class="product-image">
+                    </div>
+
+                    <!-- SEÇÃO: FRANGO -->
+                    <h2 class="h5 fw-bold mt-5 mb-3 text-main">Frango</h2>
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="card h-100 border-0 bg-box shadow-none" style="border: 1px solid var(--border-color) !important;">
+                                <div class="card-body">
+                                    <h3 class="fw-bold fs-6 mb-1 text-main">X-Peito</h3>
+                                    <p class="text-muted small mb-3">Pão, filé de peito, queijo, presunto, milho,
+                                        batata palha.</p>
+                                    <p class="fw-bold mb-0 text-main">R$ 20,90</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card h-100 border-0 bg-box shadow-none" style="border: 1px solid var(--border-color) !important;">
+                                <div class="card-body">
+                                    <h3 class="fw-bold fs-6 mb-1 text-main">X-Peito Salada</h3>
+                                    <p class="text-muted small mb-3">Pão, filé de peito, queijo, presunto, milho,
+                                        batata palha, alface, tomate.</p>
+                                    <p class="fw-bold mb-0 text-main">R$ 22,90</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- ==============================================
+                     COLUNA DIREITA (Ocupa 4 de 12 pedaços no PC)
+                     ============================================== -->
+                <div class="col-lg-4 mt-5 mt-lg-0">
+
+                    <!-- Aviso de Pontos de Fidelidade -->
+                    <div class="card border-0 bg-box shadow-none mb-4" style="border: 1px solid var(--border-color) !important;">
+                        <div class="card-body">
+                            <p class="fw-bold fs-6 mb-2 text-main">
+                                <i class="fas fa-gift text-muted me-2"></i>Troque pontos por recompensas
+                            </p>
+                            <p class="small text-muted mb-2">A cada <strong class="text-main">R$ 1,00</strong> em compras você ganha
+                                <strong class="text-main">1 ponto</strong> que pode ser trocado por recompensas.
+                            </p>
+                            <p class="small text-muted mb-0">Os novos clientes ganham automaticamente <strong class="text-main">100
+                                    pontos</strong>.</p>
+                        </div>
+                    </div>
+
+                    <!-- Painel Fixo da Sacola de Compras -->
+                    <div class="cart-panel bg-box border-0">
+                        <!-- Botão de Calcular Taxa -->
+                        <div class="d-flex justify-content-between align-items-center mb-4 pb-3"
+                            style="border-bottom: 1px solid var(--border-color); cursor: pointer;">
+                            <span class="text-muted small fw-bold">
+                                <i class="fas fa-map-marker-alt me-2"></i> Calcular taxa e tempo de entrega
+                            </span>
+                            <i class="fas fa-chevron-right text-muted opacity-50"></i>
+                        </div>
+
+                        <!-- Conteúdo da Sacola Vazia -->
+                        <div class="text-center py-4">
+                            <span class="text-muted opacity-50 mb-3 d-block">
+                                <i class="fas fa-shopping-bag fa-3x"></i>
+                            </span>
+                            <p class="text-muted mt-2">Sacola vazia</p>
+                        </div>
+
+                        <!-- Botão de Cupom -->
+                        <div class="d-flex justify-content-between align-items-center mt-3 pt-3 mb-4"
+                            style="border-top: 1px solid var(--border-color); cursor: pointer;">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-ticket-alt text-muted me-3"></i>
+                                <div>
+                                    <p class="fw-bold small mb-0 text-main">Tem um cupom?</p>
+                                    <p class="small text-muted mb-0">Clique e insira o código</p>
+                                </div>
+                            </div>
+                            <i class="fas fa-chevron-right text-muted opacity-50"></i>
+                        </div>
+
+                        <!-- Botão de Finalizar (Desativado) -->
+                        <button class="btn w-100 rounded-pill fw-bold disabled"
+                            style="background-color: var(--bg-color); color: var(--text-muted); border: 1px solid var(--border-color); height: 3rem;">
+                            Sacola vazia
+                        </button>
+                    </div>
+
+                </div> <!-- Fim da Coluna Direita -->
+
+            </div> <!-- Fim do Sistema de Colunas -->
+
+        </div> <!-- Fim do Container -->
+    </section>
+
+    <!-- Script de Tema Escuro e Bootstrap -->
+    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
