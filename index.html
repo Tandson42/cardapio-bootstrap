@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
 
     <!-- 3. NOSSO CSS CUSTOMIZADO -->
     <link rel="stylesheet" href="style.css">
@@ -46,12 +46,31 @@
                     <a class="nav-link text-white mx-2 d-flex align-items-center justify-content-center" href="#">
                         <i class="fas fa-user me-2"></i> Entrar/Cadastrar
                     </a>
-                </div>
-                
-                <div class="d-flex justify-content-center mt-3 mt-lg-0">
-                    <a class="nav-link text-white" id="theme-toggle" title="Alternar Modo Escuro" style="cursor: pointer;">
-                        <i class="fas fa-moon" id="theme-icon"></i>
-                    </a>
+                    <!-- Menu de Temas -->
+                    <div class="nav-item dropdown mx-2 d-flex align-items-center justify-content-center">
+                        <a class="nav-link dropdown-toggle text-white d-flex align-items-center justify-content-center" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-palette me-2"></i> Tema
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item theme-option" href="#" data-theme="light">Claro</a></li>
+                            <li><a class="dropdown-item theme-option" href="#" data-theme="dark">Escuro</a></li>
+                            <li><a class="dropdown-item theme-option" href="#" data-theme="sepia">Sépia</a></li>
+                            <li><a class="dropdown-item theme-option" href="#" data-theme="ocean">Oceano</a></li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Menu de Fontes -->
+                    <div class="nav-item dropdown mx-2 d-flex align-items-center justify-content-center">
+                        <a class="nav-link dropdown-toggle text-white d-flex align-items-center justify-content-center" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-font me-2"></i> Fonte
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item font-option" href="#" data-font="Poppins">Poppins</a></li>
+                            <li><a class="dropdown-item font-option" href="#" data-font="Roboto">Roboto</a></li>
+                            <li><a class="dropdown-item font-option" href="#" data-font="Open Sans">Open Sans</a></li>
+                            <li><a class="dropdown-item font-option" href="#" data-font="Courier New">Monospace</a></li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </div>
